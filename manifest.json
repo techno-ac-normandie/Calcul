@@ -1,0 +1,16 @@
+{
+  "name": "MTT Live Trainer",
+  "short_name": "PokerLive",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0D0E12",
+  "theme_color": "#0D0E12",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192/E11D48/FFFFFF?text=♠",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

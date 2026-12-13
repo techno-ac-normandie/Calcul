@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>MTT Live Trainer</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./css/variables.css?v=0.1">
+  <link rel="stylesheet" href="./css/layout.css?v=0.1">
+  <link rel="stylesheet" href="./css/components.css?v=0.1">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-logo">♠</div>
+        <div class="brand-text">
+          <span class="brand-title">MTT LIVE</span>
+          <span class="brand-sub">9-MAX • FULL RING</span>
+        </div>
+      </div>
+      <div class="header-stats">
+        <div class="pill streak-pill">🔥 <span id="streak-count">0</span></div>
+        <div class="pill acc-pill" id="accuracy-display">0%</div>
+      </div>
+    </header>
+
+    <!-- SUB-HEADER (Filtre de mode & compteur) -->
+    <div class="session-bar">
+      <select id="mode-selector" class="mode-select">
+        <option value="ALL">Mix : Push/Fold + Live Iso</option>
+        <option value="PUSH_FOLD">Push / Fold (1-15 BB)</option>
+        <option value="ISO_LIMP">Iso-Raise vs Limpers (20-40 BB)</option>
+      </select>
+      <span class="q-counter">MAIN <strong id="q-number">1</strong></span>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-stage" id="view-trainer">
+      <!-- CARTE TABLE DE POKER -->
+      <section class="table-card">
+        <div class="spot-badge" id="spot-context">9-MAX • BBA 1BB • CHIP EV</div>
+        <div class="poker-table-wrapper" id="poker-table">
+          <!-- Généré dynamiquement par table-renderer.js -->
+        </div>
+      </section>
+
+      <!-- QUESTION -->
+      <div class="prompt-box">
+        <h1 class="prompt-question" id="question-text">Chargement du spot...</h1>
+      </div>
+
+      <!-- BOUTONS D'ACTION -->
+      <div class="actions-stack" id="actions-container">
+        <!-- Généré dynamiquement par app.js -->
+      </div>
+
+      <!-- ZONE DE FEEDBACK POST-COUP (Masquée avant réponse) -->
+      <section class="feedback-panel hidden" id="feedback-panel">
+        <div class="feedback-header">
+          <span class="feedback-verdict" id="feedback-verdict">OPTIMAL</span>
+          <button class="btn-matrix-toggle" id="btn-toggle-matrix">Voir Range 13×13</button>
+        </div>
+        <p class="feedback-explanation" id="feedback-text"></p>
+        <div class="matrix-container hidden" id="matrix-container"></div>
+        <button class="btn-next" id="btn-next-hand">MAIN SUIVANTE →</button>
+      </section>
+    </main>
+
+    <!-- NAVIGATION INFERIEURE -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="trainer">
+        <span class="nav-icon">🎯</span>
+        <span class="nav-label">Training</span>
+      </button>
+      <button class="nav-item" data-tab="stats">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Analyse</span>
+      </button>
+    </nav>
+  </div>
+
+  <script type="module" src="./js/app.js?v=0.1"></script>
+</body>
+</html>
